@@ -93,6 +93,10 @@ class GatewayType extends StaticModel
     public const PAYLATER = 28;
 
     public const PAYPAL_ADVANCED_CARDS = 29;
+    public const PAYFAST_CREDIT_CARD = 201;
+    public const PAYFAST_INSTANT_EFT = 202;
+    public const PAYFAST_MOBILE_WALLET = 203;
+    public const PAYFAST_SCODE = 204;
 
     public const MOBILE_PAYMENT = 30;
 
@@ -165,8 +169,19 @@ class GatewayType extends StaticModel
                 return ctrans('texts.paypal_paylater');
             case self::PAYPAL_ADVANCED_CARDS:
                 return ctrans('texts.credit_card');
+<<<<<<< Updated upstream
             case self::MOBILE_PAYMENT:
                 return ctrans('texts.mobile_payment');
+=======
+            case self::PAYFAST_CREDIT_CARD:
+                return ctrans('texts.payfast_credit_card');
+            case self::PAYFAST_INSTANT_EFT:
+                return ctrans('texts.payfast_instant_eft');
+            case self::PAYFAST_MOBILE_WALLET:
+                return ctrans('texts.payfast_wallet');
+            case self::PAYFAST_SCODE:
+                return ctrans('texts.payfast_scode');
+>>>>>>> Stashed changes
 
             default:
                 return ' ';

@@ -27,10 +27,26 @@ use Illuminate\Support\Str;
 class CreditCard implements LivewireMethodInterface
 {
     public $payfast;
+    protected ?string $paymentMethod = null;
 
     public function __construct(PayFastPaymentDriver $payfast)
     {
         $this->payfast = $payfast;
+    }
+
+    /**
+     * Persist the chosen PayFast payment_method identifier that will be sent with the request.
+     */
+    public function setPaymentMethod(?string $method): self
+    {
+        $this->paymentMethod = $method;
+
+        return $this;
+    }
+
+    public function getPaymentMethod(): ?string
+    {
+        return $this->paymentMethod;
     }
 
     /*
@@ -141,14 +157,15 @@ class CreditCard implements LivewireMethodInterface
 
         $cgt = [];
         $cgt['token'] = $data['token'];
-        $cgt['payment_method_id'] = GatewayType::CREDIT_CARD;
+        $method_id = $this->payfast->payment_method_id ?? GatewayType::PAYFAST_CREDIT_CARD;
+        $cgt['payment_method_id'] = $method_id;
 
         $payment_meta = new \stdClass();
         $payment_meta->exp_month = 'xx';
         $payment_meta->exp_year = 'xx';
         $payment_meta->brand = 'CC';
         $payment_meta->last4 = 'xxxx';
-        $payment_meta->type = GatewayType::CREDIT_CARD;
+        $payment_meta->type = $method_id;
 
         $cgt['payment_meta'] = $payment_meta;
 
@@ -249,8 +266,9 @@ class CreditCard implements LivewireMethodInterface
     {
         $payment_record = [];
         $payment_record['amount'] = $response_array['amount_gross'];
-        $payment_record['payment_type'] = PaymentType::CREDIT_CARD_OTHER;
-        $payment_record['gateway_type_id'] = GatewayType::CREDIT_CARD;
+        $gateway_type_id = $this->payfast->payment_method_id ?? GatewayType::PAYFAST_CREDIT_CARD;
+        $payment_record['payment_type'] = PayFastPaymentDriver::getPaymentTypeForGatewayType($gateway_type_id);
+        $payment_record['gateway_type_id'] = $gateway_type_id;
         $payment_record['transaction_reference'] = $response_array['pf_payment_id'];
 
         $payment = $this->payfast->createPayment($payment_record, Payment::STATUS_COMPLETED);
@@ -303,6 +321,10 @@ class CreditCard implements LivewireMethodInterface
             'item_description' => ctrans('texts.invoices') . ': ' . collect($data['invoices'])->pluck('invoice_number'),
             'passphrase' => $this->payfast->company_gateway->getConfigField('passphrase'),
         ];
+
+        if ($this->getPaymentMethod()) {
+            $payfast_data['payment_method'] = $this->getPaymentMethod();
+        }
 
         $payfast_data['signature'] = $this->payfast->generateSignature($payfast_data);
         $payfast_data['gateway'] = $this->payfast;

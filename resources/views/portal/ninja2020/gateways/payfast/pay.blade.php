@@ -1,4 +1,4 @@
-@extends('portal.ninja2020.layout.payments', ['gateway_title' => ctrans('texts.credit_card'), 'card_title' => ctrans('texts.credit_card')])
+@extends('portal.ninja2020.layout.payments', ['gateway_title' => App\Models\GatewayType::getAlias($payment_method_id ?? \App\Models\GatewayType::PAYFAST_CREDIT_CARD), 'card_title' => App\Models\GatewayType::getAlias($payment_method_id ?? \App\Models\GatewayType::PAYFAST_CREDIT_CARD)])
 
 @section('gateway_head')
     <meta name="contact-email" content="{{ $contact->email }}">
@@ -23,14 +23,14 @@
 
         <input type="hidden" name="payment_hash" value="{{ $payment_hash }}">
         <input type="hidden" name="company_gateway_id" value="{{ $gateway->company_gateway->id }}">
-        <input type="hidden" name="payment_method_id" value="1">
+        <input type="hidden" name="payment_method_id" value="{{ $payment_method_id ?? \App\Models\GatewayType::PAYFAST_CREDIT_CARD }}">
         <input type="hidden" name="gateway_response" id="gateway_response">
         <input type="hidden" name="token" id="token">
 
     <div class="alert alert-failure mb-4" hidden id="errors"></div>
 
     @component('portal.ninja2020.components.general.card-element', ['title' => ctrans('texts.method')])
-        {{ ctrans('texts.credit_card') }}
+        {{ App\Models\GatewayType::getAlias($payment_method_id ?? \App\Models\GatewayType::PAYFAST_CREDIT_CARD) }}
     @endcomponent
 
     @include('portal.ninja2020.gateways.includes.payment_details')

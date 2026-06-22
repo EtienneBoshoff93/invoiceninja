@@ -95,8 +95,9 @@ class Token
 
         $payment_record = [];
         $payment_record['amount'] =  array_sum(array_column($this->payfast->payment_hash->invoices(), 'amount')) + $this->payfast->payment_hash->fee_total;
-        $payment_record['payment_type'] = PaymentType::CREDIT_CARD_OTHER;
-        $payment_record['gateway_type_id'] = GatewayType::CREDIT_CARD;
+        $gateway_type_id = $cgt->gateway_type_id ?: GatewayType::PAYFAST_CREDIT_CARD;
+        $payment_record['payment_type'] = PayFastPaymentDriver::getPaymentTypeForGatewayType($gateway_type_id);
+        $payment_record['gateway_type_id'] = $gateway_type_id;
         $payment_record['transaction_reference'] = $response['data']['pf_payment_id'];
         $payment_record['idempotency_key'] = $response['data']['pf_payment_id'] . $this->payfast->payment_hash->hash;
         $payment = $this->payfast->createPayment($payment_record, Payment::STATUS_COMPLETED);

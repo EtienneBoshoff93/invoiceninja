@@ -26,7 +26,9 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-
+/**
+ * Handles PayFast ITN payloads and maps the reported payment_method back to the configured gateway type.
+ */
 class PaymentCompletedWebhook implements ShouldQueue
 {
     use Dispatchable;
@@ -80,6 +82,7 @@ class PaymentCompletedWebhook implements ShouldQueue
         $payment_hash = PaymentHash::where('hash', $this->data['m_payment_id'])->first();
 
         if (! $payment_hash) {
+<<<<<<< Updated upstream
             nlog('Payfast:: payment_hash not found for m_payment_id ' . $this->data['m_payment_id']);
             return;
         }
@@ -174,4 +177,26 @@ class PaymentCompletedWebhook implements ShouldQueue
             $driver->client->company,
         );
     }
+=======
+            return;
+        }
+
+        $company_gateway = CompanyGateway::query()->where('company_id', $company->id)->where('id', $this->company_gateway_id)->first();
+        $driver = $company_gateway->driver($payment_hash->fee_invoice->client)->init();
+        $gateway_type_id = optional($payment_hash->data)->gateway_type_id ?? null;
+        $gateway_type_id = $gateway_type_id ?: PayFastPaymentDriver::getGatewayTypeFromPayfastMethod($this->data['payment_method'] ?? null);
+        $driver->setPaymentMethod($gateway_type_id)
+                ->setPaymentHash($payment_hash);
+        
+        $payment_record = [];
+        $payment_record['amount'] =  $this->data['amount_gross'];
+        $payment_record['payment_type'] = PayFastPaymentDriver::getPaymentTypeForGatewayType($gateway_type_id);
+        $payment_record['gateway_type_id'] = $gateway_type_id;
+        $payment_record['transaction_reference'] = $this->data['pf_payment_id'];
+        $payment_record['idempotency_key'] = $this->data['pf_payment_id'].$payment_hash->hash;
+
+        $payment = $driver->createPayment($payment_record, Payment::STATUS_COMPLETED);
+
+    }
+>>>>>>> Stashed changes
 }

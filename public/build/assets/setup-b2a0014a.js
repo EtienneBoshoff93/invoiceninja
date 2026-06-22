@@ -1,4 +1,8 @@
+<<<<<<<< Updated upstream:public/build/assets/setup-b2a0014a.js
 import{A as a}from"./index-f5f1a7da.js";import"./_commonjsHelpers-725317a4.js";/**
+========
+import{A as a}from"./axios-46ba202b.js";/**
+>>>>>>>> Stashed changes:public/build/assets/setup-0833ad21.js
  * Invoice Ninja (https://invoiceninja.com)
  *
  * @link https://github.com/invoiceninja/invoiceninja source repository

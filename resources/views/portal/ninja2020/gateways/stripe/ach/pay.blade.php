@@ -29,7 +29,7 @@
         <input type="hidden" name="gateway_response" id="gateway_response" value="">
         <input type="hidden" name="bank_account_response" id="bank_account_response" value="">
     </form>
-    
+
     @if(count($tokens) > 0)
 
         @include('portal.ninja2020.gateways.includes.payment_details')
@@ -66,7 +66,7 @@
             <input class="input w-full" id="account-holder-name-field" type="text" placeholder="{{ ctrans('texts.name') }}" value="{{ $gateway->client->present()->first_name() }} {{ $gateway->client->present()->last_name() }}"required>
         @endcomponent
         @component('portal.ninja2020.components.general.card-element', ['title' => ctrans('texts.email')])
-            <input class="input w-full" id="email-field" type="text" placeholder="{{ ctrans('texts.email') }}" value="{{ $gateway->client->present()->email(); }}" required>
+            <input class="input w-full" id="email-field" type="text" placeholder="{{ ctrans('texts.email') }}" value="{{ $gateway->client->present()->email() }}" required>
         @endcomponent
         <div class="px-4 py-5 sm:px-6 lg:grid lg:grid-cols-3 lg:gap-4 lg:flex lg:items-center">
             <dt class="text-sm leading-5 font-medium text-gray-500 mr-4">
@@ -95,7 +95,7 @@
 
     if(payNow)
     {
-    
+
         Array
             .from(document.getElementsByClassName('toggle-payment-with-token'))
             .forEach((element) => element.addEventListener('click', (element) => {
@@ -108,7 +108,7 @@
                 payNowButton.querySelector('span').classList.add('hidden');
         document.getElementById('server-response').submit();
         });
-        
+
     }
 
     document.getElementById('new-bank').addEventListener('click', (ev) => {
@@ -124,11 +124,11 @@
         let stripe;
 
         let publishableKey = document.querySelector('meta[name="stripe-publishable-key"]').content
-        
+
         let stripeConnect = document.querySelector('meta[name="stripe-account-id"]')?.content
-       
+
         if(stripeConnect){
-           stripe = Stripe(publishableKey, { stripeAccount: stripeConnect}); 
+           stripe = Stripe(publishableKey, { stripeAccount: stripeConnect});
         }
         else {
             stripe = Stripe(publishableKey);
@@ -138,7 +138,7 @@
         newBankButton.disabled = true;
         newBankButton.querySelector('svg').classList.remove('hidden');
         newBankButton.querySelector('span').classList.add('hidden');
-    
+
         ev.preventDefault();
         const accountHolderNameField = document.getElementById('account-holder-name-field');
         const emailField = document.getElementById('email-field');
@@ -197,7 +197,7 @@
               // The payment failed for some reason.
             } else if (paymentIntent.status === "requires_payment_method") {
               // Confirmation failed. Attempt again with a different payment method.
-                  
+
                   errors.textContent = "We were unable to process the payment with this account, please try another one.";
                   errors.hidden = false;
                   resetButtons();
@@ -219,12 +219,12 @@
                     document.getElementById('server-response').submit();
             }
           });
-    
+
     }
 
     function resetButtons()
     {
-        
+
         let newBankButton = document.getElementById('new-bank');
         newBankButton.disabled = false;
         newBankButton.querySelector('svg').classList.add('hidden');

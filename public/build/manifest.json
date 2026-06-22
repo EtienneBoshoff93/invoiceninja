@@ -2,11 +2,16 @@
   "__commonjsHelpers-725317a4.js": {
     "file": "assets/_commonjsHelpers-725317a4.js"
   },
+<<<<<<< Updated upstream
   "_index-f5f1a7da.js": {
     "file": "assets/index-f5f1a7da.js",
     "imports": [
       "__commonjsHelpers-725317a4.js"
     ]
+=======
+  "_axios-46ba202b.js": {
+    "file": "assets/axios-46ba202b.js"
+>>>>>>> Stashed changes
   },
   "_index.module-07726c42.js": {
     "file": "assets/index.module-07726c42.js"
@@ -15,9 +20,15 @@
     "file": "assets/wait-8f4ae121.js"
   },
   "resources/js/app.js": {
+<<<<<<< Updated upstream
     "file": "assets/app-32dee1da.js",
     "imports": [
       "_index-f5f1a7da.js",
+=======
+    "file": "assets/app-7b4f6cd2.js",
+    "imports": [
+      "_axios-46ba202b.js",
+>>>>>>> Stashed changes
       "__commonjsHelpers-725317a4.js"
     ],
     "isEntry": true,
@@ -402,16 +413,26 @@
     "src": "resources/js/clients/statements/view.js"
   },
   "resources/js/setup/setup.js": {
+<<<<<<< Updated upstream
     "file": "assets/setup-b2a0014a.js",
     "imports": [
       "_index-f5f1a7da.js",
       "__commonjsHelpers-725317a4.js"
+=======
+    "file": "assets/setup-0833ad21.js",
+    "imports": [
+      "_axios-46ba202b.js"
+>>>>>>> Stashed changes
     ],
     "isEntry": true,
     "src": "resources/js/setup/setup.js"
   },
   "resources/sass/app.scss": {
+<<<<<<< Updated upstream
     "file": "assets/app-5dbdbf07.css",
+=======
+    "file": "assets/app-9454bf28.css",
+>>>>>>> Stashed changes
     "isEntry": true,
     "src": "resources/sass/app.scss"
   }

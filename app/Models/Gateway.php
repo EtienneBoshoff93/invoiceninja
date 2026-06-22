@@ -133,7 +133,12 @@ class Gateway extends StaticModel
             case 3:
                 return [GatewayType::CREDIT_CARD => ['refund' => false, 'token_billing' => true]]; //eWay
             case 11:
-                return [GatewayType::CREDIT_CARD => ['refund' => false, 'token_billing' => true]]; //Payfast
+                return [
+                    GatewayType::PAYFAST_CREDIT_CARD => ['refund' => false, 'token_billing' => true],
+                    GatewayType::PAYFAST_INSTANT_EFT => ['refund' => false, 'token_billing' => true],
+                    GatewayType::PAYFAST_MOBILE_WALLET => ['refund' => false, 'token_billing' => true],
+                    GatewayType::PAYFAST_SCODE => ['refund' => false, 'token_billing' => true],
+                ]; //Payfast
             case 7:
                 return [
                     GatewayType::CREDIT_CARD => ['refund' => false, 'token_billing' => true, 'webhooks' => ['all']], // Mollie
